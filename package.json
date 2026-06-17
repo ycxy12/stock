@@ -1,0 +1,23 @@
+{
+  "name": "stock-admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人 A 股交易系统 (交易后台 + 行情数据 + 回测引擎)",
+  "scripts": {
+    "dev:server": "pnpm --filter @stock/server dev",
+    "dev:admin": "pnpm --filter @stock/admin dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "db:init": "pnpm --filter @stock/server db:init",
+    "market:fetch": "pnpm --filter @stock/server market:fetch",
+    "backtest:run": "pnpm --filter @stock/server backtest:run",
+    "backtest:report": "pnpm --filter @stock/server backtest:report"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3", "esbuild", "vue-demi"]
+  }
+}

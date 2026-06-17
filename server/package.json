@@ -1,0 +1,29 @@
+{
+  "name": "@stock/server",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "test": "vitest run --passWithNoTests",
+    "db:init": "tsx src/cli/db-init.ts",
+    "market:fetch": "tsx src/cli/market-fetch.ts",
+    "backtest:run": "tsx src/cli/backtest-run.ts",
+    "backtest:report": "tsx src/cli/backtest-report.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.1",
+    "@stock/backtest-core": "workspace:*",
+    "better-sqlite3": "^11.7.0",
+    "fastify": "^5.2.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
